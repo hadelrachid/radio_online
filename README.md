@@ -1,35 +1,36 @@
-# Rádio Online
+# Plugin: Rádio Web Station (radio_online)
 
-> Extensao oficial para o ecossistema **[Domain-System OS](https://github.com/hadelrachid/domain-system)**.
+Este plugin adiciona um Widget interativo ao Dashboard (OS Workspace) que permite aos administradores sintonizarem rádios online enquanto trabalham no sistema.
 
-Reprodutor de áudio e streaming ao vivo para integração em temas e barras do sistema.
+## 📻 Funcionalidades
+- **Estações Pré-definidas:** Traz rádios mundiais de alta qualidade embutidas.
+- **Rádios Personalizadas:** O usuário pode adicionar o link da sua rádio favorita.
+- **Memória Local:** Rádios adicionadas são salvas automaticamente no navegador do usuário (`localStorage`).
+- **Exclusão:** Possui um botão inteligente que permite remover as rádios salvas da memória.
+- **Display Interativo:** Simula um painel de rádio real informando o status da conexão.
 
----
+## 🔗 Como adicionar uma Rádio Personalizada
+No widget do painel, selecione a opção **"-- Digitar URL Customizada --"** na lista suspensa e cole o link direto de transmissão da rádio no campo que vai aparecer. Em seguida, clique no botão azul **(+)** para salvar.
 
-## 📌 Requisitos
+### Quais tipos de links funcionam?
+O player utiliza a API nativa de áudio HTML5 do navegador. Ele **não** toca links de sites normais (ex: link para a página do YouTube ou página do site da rádio). Ele precisa do **link direto do servidor de streaming**.
 
-- **Domain-System OS (CockPit)** versao 2.8 ou superior.
-- PHP 8.2 ou superior com extensoes PDO, JSON e ZIP habilitadas.
+**Tipos de streams suportados:**
+- Links de servidores **Icecast** ou **Shoutcast**.
+- Links diretos terminados em `.mp3`, `.aac`, `.ogg`.
+- Fluxos HLS terminados em `.m3u8` (em navegadores compatíveis).
 
----
+### ⚠️ Regra de Ouro (CORS e HTTPS)
+1. **HTTPS é obrigatório:** Se o seu sistema OS está rodando em HTTPS (seguro), o navegador **bloqueará** rádios que usem links HTTP (inseguros). O link da rádio *precisa* começar com `https://`.
+2. **CORS (Cross-Origin):** Alguns servidores de rádio bloqueiam a reprodução quando embutidos em outros sites. Se o link for válido mas aparecer "ERRO DE SINAL (VERIFIQUE CORS OU URL)", significa que o dono da rádio configurou o servidor para não permitir que players externos toquem o áudio deles.
 
-## 🚀 Como Instalar no Domain-System (CockPit)
+## 🛠️ Exemplo de Links Válidos
+- `https://stream.live.vc.bbcmedia.co.uk/bbc_world_service` (Stream direto sem extensão)
+- `https://icecast.vrtcdn.be/stubru-high.mp3` (Icecast terminando em .mp3)
+- `https://jazz.streamr.ru/jazz-128.mp3` (Shoutcast MP3)
 
-1. Baixe o pacote compactado `radio_online.zip` na secao de [Releases](https://github.com/hadelrachid/radio_online/releases/latest) deste repositorio.
-2. Acesse o painel administrativo do seu site Domain-System (`/admin`).
-3. No menu lateral, va ate a secao **Modulos (Plugins)**.
-4. Clique no botao **Adicionar Novo** localizado no topo da pagina.
-5. Selecione o arquivo `radio_online.zip` que voce acabou de baixar e clique em **Instalar Agora**.
-6. O sistema validara a integridade do pacote, descompactara os arquivos em `src/Plugins/radio_online` e ativara o modulo imediatamente.
+## 🔐 Permissões (ACL)
+Para visualizar e usar o widget, o usuário precisa ter a permissão (capability):
+`radio.listen`
 
----
-
-## ⚙️ Atualizacoes
-
-Ao disponibilizarmos uma nova versao, o painel do Domain-System avisara automaticamente com um botao de atualizacao rapida em um clique, aplicando as melhorias com seguranca.
-
----
-
-## 📄 Licenca
-
-Este projeto e distribuido sob a licenca **MIT**. Consulte o arquivo [LICENSE](LICENSE) para mais informacoes.
+Esta permissão é registrada automaticamente ao ativar o plugin.
